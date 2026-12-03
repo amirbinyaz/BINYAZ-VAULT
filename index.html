@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="BINYAZ VAULT — گاوصندوق شخصی و رمزگذاری‌شده">
+  <title>BINYAZ VAULT</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="app" class="app">
+    <section id="screen-welcome" class="screen welcome-screen">
+      <div class="brand-mark"><span class="brand-glyph">B</span><span class="brand-orbit"></span></div>
+      <p class="eyebrow">PERSONAL DIGITAL SAFE</p>
+      <h1>BINYAZ <span>VAULT</span></h1>
+      <p class="welcome-copy">حریم خصوصی تو، اولویت ماست.</p>
+      <div class="welcome-loader"><i></i></div>
+      <p class="tiny muted">SECURE • PRIVATE • YOURS</p>
+      <div class="welcome-creator">
+        <span class="creator-line"></span>
+        <p>طراحی و توسعه توسط</p>
+        <strong>BINYAZ <span>STUDIO</span></strong>
+        <a href="https://t.me/Binyazm" target="_blank" rel="noopener">
+          <span class="telegram-mark">➤</span>
+          عضویت در کانال تلگرام <b>@Binyazm</b>
+          <span class="creator-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="screen-auth" class="screen auth-screen hidden">
+      <div class="auth-card glass">
+        <div class="mini-brand"><span class="mini-shield">◆</span> BINYAZ <b>VAULT</b></div>
+        <div class="lock-emblem">⌑</div>
+        <p class="eyebrow" id="auth-eyebrow">YOUR PRIVATE SPACE</p>
+        <h2 id="auth-title">ساخت گاوصندوق</h2>
+        <p class="muted" id="auth-description">یک رمز اصلی قوی برای محافظت از اطلاعاتت انتخاب کن.</p>
+        <form id="auth-form">
+          <label for="master-password">رمز اصلی</label>
+          <div class="password-wrap">
+            <input id="master-password" type="password" minlength="8" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" required>
+            <button type="button" class="eye-btn" data-toggle="master-password" aria-label="نمایش رمز">◉</button>
+          </div>
+          <div id="confirm-wrap" class="field hidden">
+            <label for="confirm-password">تکرار رمز اصلی</label>
+            <input id="confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="رمز را دوباره وارد کن">
+          </div>
+          <button class="btn btn-primary btn-block" id="auth-submit" type="submit">ایجاد گاوصندوق <span>←</span></button>
+        </form>
+        <p class="auth-foot">رمز اصلی فقط نزد خودت می‌ماند؛ امکان بازیابی آن وجود ندارد.</p>
+      </div>
+      <a class="telegram-link" href="https://t.me/Binyazm" target="_blank" rel="noopener">ساخته‌شده با ♥ توسط <b>@Binyazm</b></a>
+    </section>
+
+    <section id="screen-dashboard" class="screen dashboard-screen hidden">
+      <header class="topbar">
+        <a class="brand-inline" href="#" aria-label="خانه"><span class="brand-dot">B</span><span>BINYAZ <b>VAULT</b></span></a>
+        <div class="top-actions">
+          <button class="icon-btn" id="lock-now" title="قفل کردن">♙</button>
+          <button class="icon-btn" id="open-settings" title="تنظیمات">⚙</button>
+        </div>
+      </header>
+      <div class="dashboard-content">
+        <div class="hero-row">
+          <div><p class="eyebrow">YOUR PRIVATE SPACE</p><h2>سلام، خوش اومدی <span class="gold">✦</span></h2><p class="muted">اطلاعاتت امن و مرتب، یک‌جا.</p></div>
+          <div class="hero-seal">BV</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card glass"><span class="stat-icon">▤</span><strong id="stat-total">۰</strong><small>همه موارد</small></div>
+          <div class="stat-card glass"><span class="stat-icon">▣</span><strong id="stat-notes">۰</strong><small>یادداشت‌ها</small></div>
+          <div class="stat-card glass"><span class="stat-icon">⌑</span><strong id="stat-passwords">۰</strong><small>رمزها</small></div>
+          <div class="stat-card glass"><span class="stat-icon">▧</span><strong id="stat-files">۰</strong><small>فایل‌ها</small></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h3>دسترسی سریع</h3></div><button class="text-btn" id="show-all">نمایش همه ←</button></div>
+        <div class="quick-grid">
+          <button class="quick-card glass" data-create="note"><span class="quick-icon">✎</span><b>یادداشت جدید</b><small>متن‌های خصوصی</small></button>
+          <button class="quick-card glass" data-create="password"><span class="quick-icon">⌑</span><b>ذخیره رمز</b><small>اطلاعات ورود</small></button>
+          <button class="quick-card glass" data-create="file"><span class="quick-icon">▧</span><b>افزودن فایل</b><small>اسناد و مدارک</small></button>
+          <button class="quick-card glass" data-create="other"><span class="quick-icon">✧</span><b>مورد دیگر</b><small>اطلاعات دلخواه</small></button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">RECENTLY ADDED</p><h3>آخرین موارد</h3></div></div>
+        <div id="recent-list" class="item-list"></div>
+        <div class="promo-card">
+          <div><span class="promo-label">BUILT BY BINYAZ</span><h3>با BINYAZ همراه باش</h3><p>برای ابزارها و پروژه‌های بیشتر</p><a href="https://t.me/Binyazm" target="_blank" rel="noopener">ورود به کانال تلگرام ↗</a></div>
+          <div class="promo-symbol">B</div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home"><span>⌂</span>خانه</button>
+        <button class="nav-item" data-tab="items"><span>▤</span>موارد من</button>
+        <button class="nav-item add-nav" id="nav-add"><span>＋</span></button>
+        <button class="nav-item" data-tab="files"><span>▧</span>فایل‌ها</button>
+        <button class="nav-item" data-tab="settings"><span>⚙</span>تنظیمات</button>
+      </nav>
+    </section>
+
+    <section id="screen-items" class="screen dashboard-screen hidden">
+      <header class="sub-header"><button class="back-btn" data-back>→</button><div><p class="eyebrow">YOUR COLLECTION</p><h2>موارد من</h2></div><button class="icon-btn" id="items-add">＋</button></header>
+      <div class="page-content">
+        <div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="جست‌وجو در گاوصندوق..."></div>
+        <div class="filter-row">
+          <button class="filter-chip active" data-filter="all">همه</button>
+          <button class="filter-chip" data-filter="note">یادداشت</button>
+          <button class="filter-chip" data-filter="password">رمزها</button>
+          <button class="filter-chip" data-filter="file">فایل‌ها</button>
+          <button class="filter-chip" data-filter="other">سایر</button>
+        </div>
+        <div id="all-list" class="item-list"></div>
+      </div>
+      <nav class="bottom-nav compact-nav"><button class="nav-item" data-tab="home"><span>⌂</span>خانه</button><button class="nav-item active" data-tab="items"><span>▤</span>موارد من</button><button class="nav-item add-nav" id="nav-add-2"><span>＋</span></button><button class="nav-item" data-tab="files"><span>▧</span>فایل‌ها</button><button class="nav-item" data-tab="settings"><span>⚙</span>تنظیمات</button></nav>
+    </section>
+
+    <section id="screen-files" class="screen dashboard-screen hidden">
+      <header class="sub-header"><button class="back-btn" data-back>→</button><div><p class="eyebrow">PRIVATE DOCUMENTS</p><h2>فایل‌های من</h2></div><button class="icon-btn" id="files-add">＋</button></header>
+      <div class="page-content"><div class="file-intro glass"><span>▧</span><div><b>اسناد در فضای خصوصی تو</b><p>فایل‌ها پیش از ذخیره‌سازی رمزگذاری می‌شوند.</p></div></div><div id="files-list" class="item-list"></div></div>
+      <nav class="bottom-nav compact-nav"><button class="nav-item" data-tab="home"><span>⌂</span>خانه</button><button class="nav-item" data-tab="items"><span>▤</span>موارد من</button><button class="nav-item add-nav" id="nav-add-3"><span>＋</span></button><button class="nav-item active" data-tab="files"><span>▧</span>فایل‌ها</button><button class="nav-item" data-tab="settings"><span>⚙</span>تنظیمات</button></nav>
+    </section>
+
+    <section id="screen-settings" class="screen dashboard-screen hidden">
+      <header class="sub-header"><button class="back-btn" data-back>→</button><div><p class="eyebrow">PREFERENCES & SECURITY</p><h2>تنظیمات</h2></div></header>
+      <div class="page-content">
+        <div class="settings-profile glass"><div class="profile-avatar">B</div><div><b>BINYAZ VAULT</b><p class="muted">گاوصندوق شخصی تو</p></div><span class="secure-pill">محافظت‌شده</span></div>
+        <p class="settings-label">مدیریت اطلاعات</p>
+        <button class="setting-row" id="export-data"><span class="setting-icon">⇩</span><span><b>پشتیبان‌گیری</b><small>دریافت فایل رمزگذاری‌شده</small></span><i>←</i></button>
+        <button class="setting-row" id="import-data"><span class="setting-icon">⇧</span><span><b>بازیابی پشتیبان</b><small>وارد کردن فایل پشتیبان قبلی</small></span><i>←</i></button>
+        <input id="backup-input" type="file" accept=".json,application/json" hidden>
+        <p class="settings-label">امنیت</p>
+        <button class="setting-row" id="change-timeout"><span class="setting-icon">◷</span><span><b>قفل خودکار</b><small>پس از ۵ دقیقه عدم فعالیت</small></span><i>←</i></button>
+        <button class="setting-row danger-row" id="lock-settings"><span class="setting-icon">♙</span><span><b>قفل کردن گاوصندوق</b><small>خروج امن از فضای خصوصی</small></span><i>←</i></button>
+        <div class="about-card"><p class="eyebrow">ABOUT THIS PROJECT</p><h3>BINYAZ <span>VAULT</span></h3><p>نسخه ۲.۰ · ساخته‌شده با دقت برای حریم خصوصی</p><a href="https://t.me/Binyazm" target="_blank" rel="noopener">تلگرام سازنده: @Binyazm ↗</a></div>
+        <p class="disclaimer">اطلاعات فقط در همین مرورگر ذخیره می‌شوند. پاک‌کردن داده‌های سایت ممکن است باعث حذف اطلاعات شود؛ مرتب پشتیبان بگیر.</p>
+      </div>
+      <nav class="bottom-nav compact-nav"><button class="nav-item" data-tab="home"><span>⌂</span>خانه</button><button class="nav-item" data-tab="items"><span>▤</span>موارد من</button><button class="nav-item add-nav" id="nav-add-4"><span>＋</span></button><button class="nav-item" data-tab="files"><span>▧</span>فایل‌ها</button><button class="nav-item active" data-tab="settings"><span>⚙</span>تنظیمات</button></nav>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel glass">
+      <div class="modal-head"><div><p class="eyebrow">PRIVATE ENTRY</p><h2 id="modal-title">افزودن مورد</h2></div><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="entry-form">
+        <input id="entry-id" type="hidden">
+        <label for="entry-type">نوع اطلاعات</label>
+        <select id="entry-type"><option value="note">یادداشت</option><option value="password">اطلاعات ورود / رمز</option><option value="file">فایل</option><option value="other">سایر اطلاعات</option></select>
+        <label for="entry-title">عنوان</label><input id="entry-title" maxlength="100" placeholder="مثلاً حساب ایمیل" required>
+        <div id="dynamic-fields"></div>
+        <div id="file-field" class="field hidden"><label for="entry-file">انتخاب فایل (حداکثر ۱۵ مگابایت)</label><input id="entry-file" type="file"><small class="muted" id="file-hint">فایل به‌صورت رمزگذاری‌شده ذخیره می‌شود.</small></div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close-modal>انصراف</button><button type="submit" class="btn btn-primary" id="save-entry">ذخیره امن</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-detail></div>
+    <div class="modal-panel glass">
+      <div class="modal-head"><div><p class="eyebrow">SECURE DETAILS</p><h2 id="detail-title">جزئیات</h2></div><button class="icon-btn" data-close-detail>×</button></div>
+      <div id="detail-body" class="detail-body"></div>
+      <div class="modal-actions"><button class="btn btn-ghost" id="detail-delete">حذف</button><button class="btn btn-primary" id="detail-edit">ویرایش</button></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
